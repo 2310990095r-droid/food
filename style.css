@@ -1,0 +1,176 @@
+:root {
+    --color-primary: #1e88e5; /* 明るい青 */
+    --color-secondary: #4caf50; /* 緑 */
+    --color-background: #f0f2f5;
+    --color-text: #333;
+    --color-border: #e0e0e0;
+    --color-shadow: rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+/* ヘッダー */
+.site-header {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 25px 0;
+    text-align: center;
+    box-shadow: 0 4px 8px var(--color-shadow);
+}
+
+.site-header h1 {
+    margin: 0;
+    font-weight: 700;
+}
+
+/* メインコンテナ */
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* メニューアイテム */
+.menu-item {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px var(--color-shadow);
+    margin-bottom: 40px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-3px);
+}
+
+.menu-title {
+    background-color: #f8f9fa; /* 薄いグレー */
+    color: var(--color-primary);
+    padding: 20px;
+    font-size: 1.6em;
+    font-weight: 700;
+    border-bottom: 2px solid var(--color-border);
+}
+
+/* タブボタンのスタイル */
+.tab-buttons {
+    display: flex;
+    border-bottom: 1px solid var(--color-border);
+    background-color: white;
+    padding: 0 10px;
+    white-space: nowrap; /* ボタンが折り返さないように */
+    overflow-x: auto; /* スマホでの横スクロールに対応 */
+}
+
+.tab-button {
+    padding: 14px 20px;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    font-size: 1em;
+    font-weight: 400;
+    transition: background-color 0.3s, color 0.3s, border-bottom 0.3s;
+    outline: none;
+    margin-right: 5px;
+    color: #6c757d;
+}
+
+.tab-button:hover {
+    color: var(--color-primary);
+}
+
+.tab-button.active {
+    color: var(--color-primary);
+    border-bottom: 3px solid var(--color-primary);
+    font-weight: 700;
+}
+
+/* タブコンテンツのスタイル */
+.tab-content {
+    padding: 30px;
+}
+
+.content-section {
+    display: none;
+    min-height: 150px; /* コンテンツがない場合の最低高さを確保 */
+}
+
+.content-section.active {
+    display: block;
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* 成分詳細のテーブルスタイル */
+.nutrition-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.nutrition-table th,
+.nutrition-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.nutrition-table th {
+    background-color: #e9ecef;
+    width: 30%;
+    font-weight: 700;
+    color: #495057;
+}
+
+.nutrition-table tr:last-child th,
+.nutrition-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* 紹介セクションの段落スタイル */
+.content-section p {
+    margin-bottom: 1em;
+}
+
+.content-section .note {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 10px;
+    border-left: 5px solid #ffc107;
+    border-radius: 4px;
+    margin-top: 20px;
+}
+
+/* アニメーション */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* フッター */
+.site-footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #333;
+    color: #ccc;
+    margin-top: 40px;
+    font-size: 0.9em;
+}
